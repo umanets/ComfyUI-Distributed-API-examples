@@ -1,0 +1,5 @@
+ngrok.exe
+venv
+output
+__pycache__
+cloudflared-windows-amd64.exe
