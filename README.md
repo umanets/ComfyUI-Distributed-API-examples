@@ -6,7 +6,7 @@ Minimal, dependency-light Python scripts showing how to drive [ComfyUI](https://
 
 | File | What it does |
 |---|---|
-| `generete_image.py` | Text-to-image: queues `qwen_distr.json` (Qwen image workflow), injects your prompt and a fresh seed, waits and downloads the outputs |
+| `generate_image.py` | Text-to-image: queues `qwen_distr.json` (Qwen image workflow), injects your prompt and a fresh seed, waits and downloads the outputs |
 | `edit_image.py` | Image editing: uploads a local PNG, syncs it to distributed workers, queues `qwen_image_edit_api.json` (Qwen Image Edit) with your edit prompt |
 | `helpers/` | Small reusable client: HTTP/JSON calls, workflow patching by node id, image upload & worker sync, `/history` polling, WebSocket progress |
 | `qwen_distr.json`, `qwen_image_edit_api.json` | Example API-format workflows the scripts patch at runtime |
@@ -24,9 +24,9 @@ Requirements: a running ComfyUI (default `http://127.0.0.1:8188`), optionally wi
 Text-to-image:
 
 ```bash
-python generete_image.py --server http://127.0.0.1:8188 --prompt-text "a red fox in the snow"
+python generate_image.py --server http://127.0.0.1:8188 --prompt-text "a red fox in the snow"
 # distributed extras:
-python generete_image.py --delegate-master --enabled-worker-ids 1,2
+python generate_image.py --delegate-master --enabled-worker-ids 1,2
 ```
 
 Edit an image:
